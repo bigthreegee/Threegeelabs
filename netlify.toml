@@ -1,0 +1,10 @@
+# Tells Netlify how to unpack and build the website in website.tgz.
+[build]
+  command = "tar -xzf website.tgz && npm ci && NEXT_PUBLIC_SITE_URL=$URL npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
